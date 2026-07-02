@@ -8,7 +8,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SiteShell } from "./siteShell";
+import SiteShell from "./siteShell";
 
 // Metadata is cleanly declared as a static export matching Next.js specifications
 export const metadata: Metadata = {
@@ -75,7 +75,7 @@ export default function HowItWorks() {
   ];
 
   return (
-    <SiteShell>
+    <div>
       <section className="relative overflow-hidden border-b border-border/60">
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -top-20 left-1/4 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
@@ -167,6 +167,6 @@ export default function HowItWorks() {
           </div>
         </div>
       </section>
-    </SiteShell>
+    </div>
   );
 }
