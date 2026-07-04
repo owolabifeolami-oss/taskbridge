@@ -13,7 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { initials } from "@/lib/format";
 import { toast } from "sonner";
-import { SiteShell } from "@/components/siteShell";
+import SiteShell from "@/components/siteShell";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "../context/Auth-context";
 import { getVerificationBadges } from "@/lib/profile";

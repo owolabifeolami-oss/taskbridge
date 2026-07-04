@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ProviderCard, ProviderCardData } from "@/components/ProviderCard";
 import { supabase } from "@/lib/supabase";
-import { SiteShell } from "@/components/siteShell";
+import SiteShell from "@/components/siteShell";
 
 export default function ProvidersPage() {
   const [data, setData] = useState<ProviderCardData[] | null>(null);

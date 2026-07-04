@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
-import { SiteShell } from "@/components/siteShell";
+import SiteShell from "@/components/siteShell";
 import BrowseClient from "./BrowseClient";
 
 export default function BrowsePage() {

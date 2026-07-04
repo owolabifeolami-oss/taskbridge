@@ -58,6 +58,82 @@ export type Database = {
                     },
                 ]
             }
+            milestones: {
+                Row: {
+                    id: string
+                    task_id: string | null
+                    title: string | null
+                    amount: number | null
+                    status: string | null
+                    created_at: string
+                }
+                Insert: {
+                    id?: string
+                    task_id?: string | null
+                    title?: string | null
+                    amount?: number | null
+                    status?: string | null
+                    created_at?: string
+                }
+                Update: {
+                    id?: string
+                    task_id?: string | null
+                    title?: string | null
+                    amount?: number | null
+                    status?: string | null
+                    created_at?: string
+                }
+                Relationships: [
+                    {
+                        foreignKeyName: "milestones_task_id_fkey"
+                        columns: ["task_id"]
+                        isOneToOne: false
+                        referencedRelation: "tasks"
+                        referencedColumns: ["id"]
+                    },
+                ]
+            },
+            disputes: {
+                Row: {
+                    id: string
+                    task_id: string | null
+                    opened_by: string | null
+                    reason: string | null
+                    status: string | null
+                    resolution: string | null
+                    created_at: string
+                    updated_at: string
+                }
+                Insert: {
+                    id?: string
+                    task_id?: string | null
+                    opened_by?: string | null
+                    reason?: string | null
+                    status?: string | null
+                    resolution?: string | null
+                    created_at?: string
+                    updated_at?: string
+                }
+                Update: {
+                    id?: string
+                    task_id?: string | null
+                    opened_by?: string | null
+                    reason?: string | null
+                    status?: string | null
+                    resolution?: string | null
+                    created_at?: string
+                    updated_at?: string
+                }
+                Relationships: [
+                    {
+                        foreignKeyName: "disputes_task_id_fkey"
+                        columns: ["task_id"]
+                        isOneToOne: false
+                        referencedRelation: "tasks"
+                        referencedColumns: ["id"]
+                    },
+                ]
+            },
             badges: {
                 Row: {
                     created_at: string
@@ -354,6 +430,7 @@ export type Database = {
                     budget_min: number | null
                     budget_type: string
                     category_id: string | null
+                    cancellation_reason: string | null
                     created_at: string
                     description: string
                     due_date: string | null
@@ -371,6 +448,7 @@ export type Database = {
                     assigned_provider_id?: string | null
                     budget_max?: number | null
                     budget_min?: number | null
+                    cancellation_reason?: string | null
                     budget_type?: string
                     category_id?: string | null
                     created_at?: string
@@ -399,6 +477,7 @@ export type Database = {
                     is_remote?: boolean
                     location?: string | null
                     media_urls?: string[] | null
+                    cancellation_reason?: string | null
                     owner_id?: string
                     status?: Database["public"]["Enums"]["task_status"]
                     title?: string

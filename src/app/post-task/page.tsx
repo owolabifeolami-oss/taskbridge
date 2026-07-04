@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
-import { SiteShell } from "@/components/siteShell";
+import SiteShell from "@/components/siteShell";
 import { supabase } from "@/lib/supabase";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "../context/Auth-context";

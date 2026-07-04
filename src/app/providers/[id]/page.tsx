@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { initials, timeAgo } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
-import { SiteShell } from "@/components/siteShell";
+import SiteShell from "@/components/siteShell";
 import { RecentlyViewedTracker } from "@/components/recently-viewed";
 
 interface PageProps {

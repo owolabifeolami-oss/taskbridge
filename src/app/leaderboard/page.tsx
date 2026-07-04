@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Trophy, Star, Crown } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { initials } from "@/lib/format";
-import { SiteShell } from "@/components/siteShell";
+import SiteShell from "@/components/siteShell";
 import { supabase } from "@/lib/supabase";
 
 // Next.js Native Metadata Replacement

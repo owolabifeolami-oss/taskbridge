@@ -37,7 +37,7 @@ import {
 import { formatBudget, formatCurrency, initials, timeAgo } from "@/lib/format";
 import { toast } from "sonner";
 import { useAuth } from "@/app/context/Auth-context";
-import { SiteShell } from "@/components/siteShell";
+import SiteShell from "@/components/siteShell";
 import { supabase } from "@/lib/supabase";
 import { RecentlyViewedTracker } from "@/components/recently-viewed";
 
@@ -157,7 +157,9 @@ export default function TaskDetail() {
   }, [taskId]);
 
   useEffect(() => {
-    if (taskId) fetchData();
+    setTimeout(() => {
+      if (taskId) fetchData();
+    }, 300);
   }, [taskId, fetchData]);
 
   // Handle 404 cleanly
@@ -273,7 +275,6 @@ export default function TaskDetail() {
         task_id: task.id,
         opened_by: user.id,
         reason: disputeReason,
-        details: disputeDetails,
         status: "open",
       });
 
@@ -1032,6 +1033,7 @@ export default function TaskDetail() {
             <div className="space-y-1.5">
               <Label htmlFor="dispute-reason">Reason</Label>
               <select
+                title="settle"
                 id="dispute-reason"
                 value={disputeReason}
                 onChange={(e) => setDisputeReason(e.target.value)}
@@ -1084,6 +1086,7 @@ export default function TaskDetail() {
             <div className="space-y-1.5">
               <Label htmlFor="cancel-reason">Reason</Label>
               <select
+                title="settle"
                 id="cancel-reason"
                 value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)}

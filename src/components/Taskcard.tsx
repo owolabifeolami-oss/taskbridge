@@ -33,13 +33,16 @@ export function TaskCard({ task }: { task: TaskCardData }) {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("savedTasks") || "[]";
-      const arr: string[] = JSON.parse(raw);
-      setSaved(arr.includes(task.id));
-    } catch {
-      setSaved(false);
-    }
+    setTimeout(() => {
+      try {
+        const raw = localStorage.getItem("savedTasks") || "[]";
+        const arr: string[] = JSON.parse(raw);
+
+        setSaved(arr.includes(task.id));
+      } catch {
+        setSaved(false);
+      }
+    }, 300);
   }, [task.id]);
 
   function toggleSave(e: React.MouseEvent) {
@@ -63,7 +66,7 @@ export function TaskCard({ task }: { task: TaskCardData }) {
   return (
     <Link
       href={`/tasks/${task.id}`}
-      className="group relative block rounded-2xl border border-white/[0.06] bg-gradient-to-b from-white/[0.02] to-transparent p-5 shadow-soft backdrop-blur-md transition-all duration-300 hover:scale-[1.01] hover:border-indigo-500/30 hover:shadow-[0_12px_40px_-12px_rgba(168,85,247,0.25)]"
+      className="group relative block rounded-2xl border border-white/6 bg-linear-to-b from-white/2 to-transparent p-5 shadow-soft backdrop-blur-md transition-all duration-300 hover:scale-[1.01] hover:border-indigo-500/30 hover:shadow-[0_12px_40px_-12px_rgba(168,85,247,0.25)]"
     >
       <button
         onClick={toggleSave}
@@ -83,7 +86,7 @@ export function TaskCard({ task }: { task: TaskCardData }) {
         </span>
         <Badge
           variant="secondary"
-          className="shrink-0 whitespace-nowrap bg-white/[0.06] border border-white/[0.04] px-2.5 py-1 text-xs font-bold tracking-tight text-foreground shadow-sm group-hover:bg-gradient-to-r group-hover:from-indigo-500/10 group-hover:to-pink-500/10 group-hover:text-purple-400 group-hover:border-purple-500/20 transition-all duration-300"
+          className="shrink-0 whitespace-nowrap bg-white/6 border border-white/4 px-2.5 py-1 text-xs font-bold tracking-tight text-foreground shadow-sm group-hover:bg-linear-to-r group-hover:from-indigo-500/10 group-hover:to-pink-500/10 group-hover:text-purple-400 group-hover:border-purple-500/20 transition-all duration-300"
         >
           {formatBudget(task.budget_min, task.budget_max, task.budget_type)}
         </Badge>
@@ -95,12 +98,12 @@ export function TaskCard({ task }: { task: TaskCardData }) {
       </p>
 
       {/* Metadata Pipeline Footer */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-medium text-muted-foreground/70 border-t border-white/[0.03] pt-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-medium text-muted-foreground/70 border-t border-white/3 pt-4">
         <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-500">
           {saved ? "Saved" : "Saveable"}
         </span>
         {task.categories && (
-          <span className="rounded-md bg-white/[0.04] border border-white/[0.04] px-2.5 py-0.5 text-[11px] font-semibold text-foreground/90 uppercase tracking-wider">
+          <span className="rounded-md bg-white/4 border border-white/4 px-2.5 py-0.5 text-[11px] font-semibold text-foreground/90 uppercase tracking-wider">
             {task.categories.name}
           </span>
         )}

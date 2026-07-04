@@ -83,6 +83,7 @@ export function ReportUserAction({
             <div className="space-y-1.5">
               <Label htmlFor="report-reason">Reason</Label>
               <select
+                title="report"
                 id="report-reason"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}

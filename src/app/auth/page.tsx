@@ -42,14 +42,14 @@ function IconInput({
 }) {
   return (
     <div className="relative group">
-      <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-300 group-focus-within:text-violet-500 transition-colors" />
+      <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-300 group-focus-within:text-violet-500 transition-colors" />
       <Input
         {...props}
         className="
-          pl-10 h-11 rounded-xl border-gray-200 bg-[#FAFAF9]
-          placeholder:text-gray-300
-          focus-visible:border-violet-500
-          focus-visible:ring-[3px] focus-visible:ring-violet-500/10
+          pl-10 h-11 rounded-xl border-neutral-200 bg-neutral-50
+          placeholder:text-neutral-400
+          focus-visible:border-violet-400
+          focus-visible:ring-4 focus-visible:ring-violet-100
           focus-visible:bg-white
           transition-all
         "
@@ -109,17 +109,17 @@ function AuthContent() {
   return (
     <div className="flex min-h-screen">
       {/* ── LEFT PANEL ── */}
-      <div className="hidden lg:flex lg:w-[46%] xl:w-[42%] flex-col justify-between bg-[#0D0B14] px-14 py-12 relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-[46%] xl:w-[42%] flex-col justify-between gradient-brand px-14 py-12 relative overflow-hidden">
         {/* Ambient glows */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[480px] h-[480px] rounded-full bg-violet-600/10 blur-[120px]" />
-          <div className="absolute bottom-0 left-0 w-[320px] h-[320px] rounded-full bg-indigo-600/10 blur-[100px]" />
+          <div className="absolute top-0 right-0 w-120 h-120 rounded-full bg-white/10 blur-[120px]" />
+          <div className="absolute bottom-0 left-0 w-[320px] h-80 rounded-full bg-white/10 blur-[100px]" />
         </div>
 
         {/* Logo */}
         <div className="relative z-10">
           <Link href="/" className="inline-flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-violet-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
               <Briefcase className="w-4 h-4 text-white" />
             </div>
             <span className="text-white font-semibold">TaskBridge</span>
@@ -129,7 +129,7 @@ function AuthContent() {
         {/* Body */}
         <div className="relative z-10 space-y-8">
           <div className="space-y-4">
-            <p className="text-violet-400/70 text-xs uppercase tracking-[0.2em]">
+            <p className="text-white/70 text-xs uppercase tracking-[0.2em]">
               Freelance Marketplace
             </p>
             <h1 className="text-white text-5xl font-semibold leading-tight">
@@ -137,38 +137,35 @@ function AuthContent() {
               <br />
               meets
               <br />
-              <span className="text-violet-400">opportunity.</span>
+              <span className="text-white/80">opportunity.</span>
             </h1>
-            <p className="text-white/40 max-w-xs text-sm leading-relaxed">
+            <p className="text-white/60 max-w-xs text-sm leading-relaxed">
               Post projects or offer services — TaskBridge connects the right
               people every time.
             </p>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 rounded-2xl overflow-hidden border border-white/5">
+          <div className="grid grid-cols-3 rounded-2xl overflow-hidden border border-white/15">
             {STATS.map((s) => (
               <div
                 key={s.l}
-                className="bg-white/[0.03] p-5 [&:not(:last-child)]:border-r border-white/5"
+                className="bg-white/6 p-5 not-last:border-r border-white/15"
               >
                 <div className="text-white text-lg font-semibold">{s.n}</div>
-                <div className="text-white/30 text-xs">{s.l}</div>
+                <div className="text-white/60 text-xs">{s.l}</div>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="relative z-10 text-white/30 text-xs">
+        <p className="relative z-10 text-white/60 text-xs">
           Trusted by 12,000+ professionals.
         </p>
       </div>
 
       {/* ── RIGHT PANEL ── */}
-      <div
-        className="flex-1 flex items-center justify-center px-6 py-12 relative"
-        style={{ background: "#F7F6FB" }}
-      >
+      <div className="flex-1 flex items-center justify-center px-6 py-12 relative bg-white">
         {/* Dot grid texture */}
         <div
           className="absolute inset-0 pointer-events-none"
@@ -180,39 +177,34 @@ function AuthContent() {
         />
 
         {/* Mobile logo */}
-        <div className="lg:hidden absolute top-6 left-6">
+        <div className="lg:hidden absolute top-3 left-6">
           <Link href="/" className="inline-flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-violet-600 flex items-center justify-center">
-              <Briefcase className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-xl gradient-brand flex items-center justify-center shadow-md">
+              <Briefcase className="w-4 h-4 text-black" />
             </div>
-            <span className="font-semibold text-gray-900">TaskBridge</span>
+            <span className="font-semibold text-neutral-900">
+              Task<span className="text-gradient-brand">Bridge</span>
+            </span>
           </Link>
         </div>
 
         {/* Card */}
-        <div
-          className="relative z-10 w-full max-w-[400px] bg-white rounded-3xl p-9 sm:p-10"
-          style={{
-            border: "1px solid rgba(124,58,237,0.1)",
-            boxShadow:
-              "0 4px 6px rgba(0,0,0,0.04), 0 20px 60px rgba(124,58,237,0.08)",
-          }}
-        >
+        <div className="relative z-10 w-full max-w-100 bg-white rounded-3xl border border-violet-100 shadow-xl shadow-violet-100/60 p-9 sm:p-10">
           {/* Trust badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-violet-50 border border-violet-100 px-3 py-1 mb-7">
-            <div className="w-5 h-5 rounded-full bg-violet-600 flex items-center justify-center flex-shrink-0">
-              <ShieldCheck className="w-3 h-3 text-white" />
+          <div className="inline-flex items-center gap-2 rounded-full shadow-2xl border border-gray-200 px-3 py-1 mb-7">
+            <div className="w-5 h-5 rounded-full gradient-brand flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-3 h-3 text-black" />
             </div>
-            <span className="text-violet-700 text-xs font-medium">
+            <span className="text-black text-xs font-medium">
               Verified &amp; secure platform
             </span>
           </div>
 
           {/* Heading */}
-          <h2 className="text-[22px] font-bold tracking-tight text-gray-900 mb-1">
+          <h2 className="text-[22px] font-bold tracking-tight text-neutral-900 mb-1">
             {isLogin ? "Welcome back" : "Create your account"}
           </h2>
-          <p className="text-gray-400 text-sm mb-7">
+          <p className="text-neutral-500 text-sm mb-7">
             {isLogin
               ? "Sign in to your TaskBridge account."
               : "Join thousands of freelancers and clients."}
@@ -221,7 +213,7 @@ function AuthContent() {
           {/* Google */}
           <Button
             variant="outline"
-            className="w-full h-11 rounded-xl border-gray-200 hover:border-violet-300 hover:bg-gray-50 transition-all gap-3 font-medium text-gray-700"
+            className="w-full h-11 rounded-xl border-neutral-200 hover:border-violet-300 hover:bg-neutral-50 transition-all gap-3 font-medium text-neutral-700"
             onClick={signInWithGoogle}
           >
             {/* Inline SVG Google logo — no external dependency */}
@@ -254,15 +246,15 @@ function AuthContent() {
 
           {/* Divider */}
           <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px bg-gray-100" />
-            <span className="text-xs text-gray-300">
+            <div className="flex-1 h-px bg-neutral-100" />
+            <span className="text-xs text-neutral-400">
               or continue with email
             </span>
-            <div className="flex-1 h-px bg-gray-100" />
+            <div className="flex-1 h-px bg-neutral-100" />
           </div>
 
           {/* Segmented tab switcher */}
-          <div className="flex gap-0 bg-gray-100 rounded-xl p-1 mb-6">
+          <div className="flex gap-0 bg-neutral-100 rounded-xl p-1 mb-6">
             {[
               { label: "Sign in", value: true },
               { label: "Create account", value: false },
@@ -275,8 +267,8 @@ function AuthContent() {
                   flex-1 py-2 rounded-lg text-sm font-medium transition-all
                   ${
                     isLogin === value
-                      ? "bg-white text-violet-600 shadow-sm"
-                      : "text-gray-400 hover:text-gray-600"
+                      ? "bg-white text-black shadow-sm"
+                      : "text-neutral-400 hover:text-neutral-600"
                   }
                 `}
               >
@@ -326,11 +318,11 @@ function AuthContent() {
               disabled={loading}
               className="
                 w-full h-11 rounded-xl mt-1
-                bg-violet-600 hover:bg-violet-700
+                gradient-brand hover:opacity-95
                 text-white font-semibold text-sm
+                shadow-md shadow-violet-600/25
                 transition-all
               "
-              style={{ boxShadow: "0 4px 14px rgba(124,58,237,0.35)" }}
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -344,18 +336,18 @@ function AuthContent() {
           </form>
 
           {/* Legal */}
-          <p className="text-center text-xs text-gray-300 mt-5 leading-relaxed">
+          <p className="text-center text-xs text-neutral-400 mt-5 leading-relaxed">
             By continuing you agree to our{" "}
             <Link
               href="/terms"
-              className="text-violet-500 hover:underline font-medium"
+              className="text-violet-600 hover:underline font-medium"
             >
               Terms
             </Link>{" "}
             and{" "}
             <Link
               href="/privacy"
-              className="text-violet-500 hover:underline font-medium"
+              className="text-violet-600 hover:underline font-medium"
             >
               Privacy Policy
             </Link>
@@ -363,7 +355,7 @@ function AuthContent() {
           </p>
 
           {/* Social proof */}
-          <div className="flex items-center gap-3 mt-6 pt-5 border-t border-gray-100">
+          <div className="flex items-center gap-3 mt-6 pt-5 border-t border-neutral-100">
             <div className="flex">
               {AVATARS.map((av, i) => (
                 <div
@@ -380,8 +372,9 @@ function AuthContent() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-400 leading-tight">
-              Join <span className="font-semibold text-gray-600">12,000+</span>{" "}
+            <p className="text-xs text-neutral-500 leading-tight">
+              Join{" "}
+              <span className="font-semibold text-neutral-700">12,000+</span>{" "}
               professionals already on TaskBridge
             </p>
           </div>
@@ -394,7 +387,7 @@ function AuthContent() {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function AuthPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F6FB]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
       <AuthContent />
     </Suspense>
   );

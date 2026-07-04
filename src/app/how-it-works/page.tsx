@@ -8,7 +8,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SiteShell } from "@/components/siteShell";
+import SiteShell from "@/components/siteShell";
 
 // Native Next.js Metadata handling replaces TanStack's head method
 export const metadata: Metadata = {
@@ -141,7 +141,7 @@ export default function HowItWorksPage() {
       </section>
 
       <section className="mx-auto max-w-4xl px-6 pb-20">
-        <div className="rounded-3xl gradient-brand p-10 text-center text-white shadow-glow">
+        <div className="rounded-3xl gradient-brand p-10 bg-black text-center text-white shadow-glow">
           <CheckCircle2 className="mx-auto h-8 w-8" />
           <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
             Ready to give it a try?
