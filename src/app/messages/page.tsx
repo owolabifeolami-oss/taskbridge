@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import {
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  useMemo,
+} from "react";
 import { ArrowLeft, Send, Lock, MessageCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,7 +52,15 @@ const STATUS_LABEL: Record<string, string> = {
   completed: "Completed",
 };
 
-export default function Messages() {
+export default function MessagesPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <Messages />
+    </Suspense>
+  );
+}
+
+function Messages() {
   const { user } = useAuth();
   const userId = user?.id;
   const searchParams = useSearchParams();
