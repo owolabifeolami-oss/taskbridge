@@ -100,7 +100,7 @@ export default function ProfilePage() {
   // Handle redirect if not authenticated
   useEffect(() => {
     if (!isLoading && !user) {
-      router.push("/login");
+      router.push("/auth");
     }
   }, [user, isLoading, router]);
 

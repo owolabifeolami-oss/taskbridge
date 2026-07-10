@@ -11,19 +11,31 @@ import {
   Lock,
   User,
   ShieldCheck,
+  MoveLeft,
 } from "lucide-react";
 
 import { useAuth } from "@/app/context/Auth-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { FaGoogle } from "react-icons/fa";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 
 // ─── Avatar stack data ────────────────────────────────────────────────────────
 const AVATARS = [
-  { initials: "AK", bg: "bg-violet-100", text: "text-violet-700" },
-  { initials: "MR", bg: "bg-sky-100", text: "text-sky-700" },
-  { initials: "SL", bg: "bg-pink-100", text: "text-pink-700" },
-  { initials: "JP", bg: "bg-emerald-100", text: "text-emerald-700" },
+  { initials: "AK", bg: "bg-neutral-800", text: "text-neutral-100" },
+  { initials: "MR", bg: "bg-neutral-700", text: "text-neutral-100" },
+  { initials: "SL", bg: "bg-neutral-900", text: "text-neutral-100" },
+  { initials: "JP", bg: "bg-neutral-600", text: "text-neutral-100" },
 ];
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
@@ -36,24 +48,37 @@ const STATS = [
 // ─── IconInput ────────────────────────────────────────────────────────────────
 function IconInput({
   icon: Icon,
+  label,
+  id,
   ...props
 }: React.InputHTMLAttributes<HTMLInputElement> & {
   icon: React.ElementType;
+  label?: string;
+  id?: string;
 }) {
   return (
-    <div className="relative group">
-      <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-300 group-focus-within:text-violet-500 transition-colors" />
-      <Input
-        {...props}
-        className="
-          pl-10 h-11 rounded-xl border-neutral-200 bg-neutral-50
-          placeholder:text-neutral-400
-          focus-visible:border-violet-400
-          focus-visible:ring-4 focus-visible:ring-violet-100
-          focus-visible:bg-white
-          transition-all
-        "
-      />
+    <div className="space-y-1">
+      {label && id && (
+        <Label htmlFor={id} className="text-xs font-medium text-neutral-800">
+          {label}
+        </Label>
+      )}
+      <div className="relative group">
+        <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400 group-focus-within:text-neutral-900 transition-colors" />
+        <Input
+          id={id}
+          {...props}
+          className="
+            h-10 w-full pl-9 rounded-xl border border-neutral-200 bg-neutral-50
+            text-neutral-900
+            placeholder:text-neutral-400
+            focus-visible:border-neutral-900
+            focus-visible:ring-2 focus-visible:ring-neutral-200
+            focus-visible:bg-white
+            transition-all
+          "
+        />
+      </div>
     </div>
   );
 }
@@ -107,277 +132,359 @@ function AuthContent() {
   }
 
   return (
-    <div className="flex min-h-screen">
-      {/* ── LEFT PANEL ── */}
-      <div className="hidden lg:flex lg:w-[46%] xl:w-[42%] flex-col justify-between gradient-brand px-14 py-12 relative overflow-hidden">
-        {/* Ambient glows */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-120 h-120 rounded-full bg-white/10 blur-[120px]" />
-          <div className="absolute bottom-0 left-0 w-[320px] h-80 rounded-full bg-white/10 blur-[100px]" />
-        </div>
-
-        {/* Logo */}
-        <div className="relative z-10">
-          <Link href="/" className="inline-flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
-              <Briefcase className="w-4 h-4 text-white" />
-            </div>
-            <span className="text-white font-semibold">TaskBridge</span>
-          </Link>
-        </div>
-
-        {/* Body */}
-        <div className="relative z-10 space-y-8">
-          <div className="space-y-4">
-            <p className="text-white/70 text-xs uppercase tracking-[0.2em]">
-              Freelance Marketplace
-            </p>
-            <h1 className="text-white text-5xl font-semibold leading-tight">
-              Where talent
-              <br />
-              meets
-              <br />
-              <span className="text-white/80">opportunity.</span>
-            </h1>
-            <p className="text-white/60 max-w-xs text-sm leading-relaxed">
-              Post projects or offer services — TaskBridge connects the right
-              people every time.
-            </p>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-3 rounded-2xl overflow-hidden border border-white/15">
-            {STATS.map((s) => (
-              <div
-                key={s.l}
-                className="bg-white/6 p-5 not-last:border-r border-white/15"
-              >
-                <div className="text-white text-lg font-semibold">{s.n}</div>
-                <div className="text-white/60 text-xs">{s.l}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <p className="relative z-10 text-white/60 text-xs">
-          Trusted by 12,000+ professionals.
-        </p>
-      </div>
-
-      {/* ── RIGHT PANEL ── */}
-      <div className="flex-1 flex items-center justify-center px-6 py-12 relative bg-white">
-        {/* Dot grid texture */}
+    <div className="flex min-h-screen bg-white">
+      {/* LEFT PANEL – full height, dark (desktop only) */}
+      <div className="relative hidden h-screen w-[42%] flex-col border-r border-neutral-200 bg-black px-7 py-6 text-neutral-50 lg:flex">
+        {/* Background texture */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="pointer-events-none absolute inset-0 opacity-45"
           style={{
             backgroundImage:
-              "radial-gradient(circle, rgba(124,58,237,0.06) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
+              "radial-gradient(circle at 0 0, rgba(255,255,255,0.06) 0, transparent 50%), radial-gradient(circle at 100% 100%, rgba(255,255,255,0.08) 0, transparent 55%)",
           }}
         />
 
-        {/* Mobile logo */}
-        <div className="lg:hidden absolute top-3 left-6">
-          <Link href="/" className="inline-flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl gradient-brand flex items-center justify-center shadow-md">
-              <Briefcase className="w-4 h-4 text-black" />
-            </div>
-            <span className="font-semibold text-neutral-900">
-              Task<span className="text-gradient-brand">Bridge</span>
-            </span>
-          </Link>
-        </div>
-
-        {/* Card */}
-        <div className="relative z-10 w-full max-w-100 bg-white rounded-3xl border border-violet-100 shadow-xl shadow-violet-100/60 p-9 sm:p-10">
-          {/* Trust badge */}
-          <div className="inline-flex items-center gap-2 rounded-full shadow-2xl border border-gray-200 px-3 py-1 mb-7">
-            <div className="w-5 h-5 rounded-full gradient-brand flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-3 h-3 text-black" />
-            </div>
-            <span className="text-black text-xs font-medium">
-              Verified &amp; secure platform
-            </span>
-          </div>
-
-          {/* Heading */}
-          <h2 className="text-[22px] font-bold tracking-tight text-neutral-900 mb-1">
-            {isLogin ? "Welcome back" : "Create your account"}
-          </h2>
-          <p className="text-neutral-500 text-sm mb-7">
-            {isLogin
-              ? "Sign in to your TaskBridge account."
-              : "Join thousands of freelancers and clients."}
-          </p>
-
-          {/* Google */}
-          <Button
-            variant="outline"
-            className="w-full h-11 rounded-xl border-neutral-200 hover:border-violet-300 hover:bg-neutral-50 transition-all gap-3 font-medium text-neutral-700"
-            onClick={signInWithGoogle}
-          >
-            {/* Inline SVG Google logo — no external dependency */}
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
-                fill="#4285F4"
-              />
-              <path
-                d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"
-                fill="#34A853"
-              />
-              <path
-                d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
-                fill="#FBBC05"
-              />
-              <path
-                d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
-                fill="#EA4335"
-              />
-            </svg>
-            Continue with Google
-          </Button>
-
-          {/* Divider */}
-          <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px bg-neutral-100" />
-            <span className="text-xs text-neutral-400">
-              or continue with email
-            </span>
-            <div className="flex-1 h-px bg-neutral-100" />
-          </div>
-
-          {/* Segmented tab switcher */}
-          <div className="flex gap-0 bg-neutral-100 rounded-xl p-1 mb-6">
-            {[
-              { label: "Sign in", value: true },
-              { label: "Create account", value: false },
-            ].map(({ label, value }) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => setIsLogin(value)}
-                className={`
-                  flex-1 py-2 rounded-lg text-sm font-medium transition-all
-                  ${
-                    isLogin === value
-                      ? "bg-white text-black shadow-sm"
-                      : "text-neutral-400 hover:text-neutral-600"
-                  }
-                `}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-3">
-            {!isLogin && (
-              <IconInput
-                icon={User}
-                type="text"
-                placeholder="Full name"
-                value={formData.fullName}
-                onChange={(e) =>
-                  setFormData({ ...formData, fullName: e.target.value })
-                }
-              />
-            )}
-
-            <IconInput
-              icon={Mail}
-              type="email"
-              placeholder="Email address"
-              value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
-              required
-            />
-
-            <IconInput
-              icon={Lock}
-              type="password"
-              placeholder="Password"
-              value={formData.password}
-              onChange={(e) =>
-                setFormData({ ...formData, password: e.target.value })
-              }
-              required
-            />
-
-            <Button
-              type="submit"
-              disabled={loading}
-              className="
-                w-full h-11 rounded-xl mt-1
-                gradient-brand hover:opacity-95
-                text-white font-semibold text-sm
-                shadow-md shadow-violet-600/25
-                transition-all
-              "
-            >
-              {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <>
-                  {isLogin ? "Sign in" : "Create account"}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </>
-              )}
-            </Button>
-          </form>
-
-          {/* Legal */}
-          <p className="text-center text-xs text-neutral-400 mt-5 leading-relaxed">
-            By continuing you agree to our{" "}
-            <Link
-              href="/terms"
-              className="text-violet-600 hover:underline font-medium"
-            >
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/privacy"
-              className="text-violet-600 hover:underline font-medium"
-            >
-              Privacy Policy
+        {/* Content column */}
+        <div className="relative z-10 flex h-full flex-col gap-6">
+          {/* Top: logo */}
+          <div className="flex items-center gap-3">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="flex h-8 w-8 items-center justify-center rounded-2xl border border-neutral-800 bg-neutral-900">
+                <Briefcase className="h-4 w-4 text-neutral-50" />
+              </div>
+              <span className="text-sm font-semibold tracking-tight text-neutral-50">
+                TaskBridge
+              </span>
             </Link>
-            .
-          </p>
+          </div>
 
-          {/* Social proof */}
-          <div className="flex items-center gap-3 mt-6 pt-5 border-t border-neutral-100">
-            <div className="flex">
-              {AVATARS.map((av, i) => (
-                <div
-                  key={av.initials}
-                  className={`
-                    w-7 h-7 rounded-full border-2 border-white
-                    flex items-center justify-center
-                    text-[10px] font-semibold
-                    ${av.bg} ${av.text}
-                    ${i > 0 ? "-ml-2" : ""}
-                  `}
-                >
-                  {av.initials}
+          {/* Middle: hero + features */}
+          <div className="flex flex-1 flex-col justify-center gap-5">
+            <div className="space-y-2.5">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-500">
+                Freelance marketplace
+              </p>
+              <h1 className="text-[24px] font-semibold leading-snug">
+                Where <span className="text-neutral-400">teams</span> and talent
+                work better together.
+              </h1>
+              <p className="max-w-sm text-xs text-neutral-400">
+                TaskBridge connects companies and independent professionals
+                worldwide with fast matching, clear communication, and built‑in
+                workflows.
+              </p>
+            </div>
+
+            {/* Feature bullets */}
+            <div className="space-y-3">
+              {[
+                {
+                  title: "Match in hours",
+                  desc: "Smart recommendations connect you with the right people fast.",
+                },
+                {
+                  title: "Verified professionals",
+                  desc: "Profiles, reviews, and portfolios you can actually trust.",
+                },
+                {
+                  title: "Secure payments",
+                  desc: "Milestones and protected payouts keep both sides covered.",
+                },
+              ].map((item) => (
+                <div key={item.title} className="flex items-start gap-2.5">
+                  <div className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-neutral-900">
+                    <span className="h-1.5 w-1.5 rounded-full bg-neutral-200" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="text-[12px] font-medium text-neutral-50">
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] text-neutral-500">{item.desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
-            <p className="text-xs text-neutral-500 leading-tight">
-              Join{" "}
-              <span className="font-semibold text-neutral-700">12,000+</span>{" "}
-              professionals already on TaskBridge
+          </div>
+
+          {/* Bottom: stats + avatars + testimonial */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <div className="grid flex-1 grid-cols-3 gap-2 rounded-2xl border border-neutral-800 bg-neutral-950 p-2.5 text-left text-[11px]">
+                {STATS.map((s) => (
+                  <div key={s.l} className="space-y-0.5">
+                    <div className="text-sm font-semibold text-neutral-50">
+                      {s.n}
+                    </div>
+                    <div className="text-[10px] text-neutral-500">{s.l}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hidden flex-col items-end gap-1.5 sm:flex">
+                <div className="flex">
+                  {AVATARS.map((av, i) => (
+                    <div
+                      key={av.initials}
+                      className={`
+                        flex h-6 w-6 items-center justify-center rounded-full border-2 border-black
+                        text-[9px] font-semibold
+                        ${av.bg} ${av.text}
+                        ${i > 0 ? "-ml-2" : ""}
+                      `}
+                    >
+                      {av.initials}
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[10px] text-neutral-500">
+                  Trusted by <span className="font-semibold">12,000+</span>{" "}
+                  professionals.
+                </p>
+              </div>
+            </div>
+
+            {/* Testimonial */}
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-950 px-3 py-2.5">
+              <p className="text-[11px] text-neutral-200">
+                “TaskBridge helps us spin up project teams across timezones
+                without the usual chaos. Everything lives in one place.”
+              </p>
+              <p className="mt-1 text-[10px] font-medium text-neutral-500">
+                Sofia – Operations Lead
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT SIDE – white background + mobile brand strip + card */}
+      <div className="flex min-h-screen flex-1 flex-col bg-white">
+        {/* Mobile brand strip (shows what the left panel shows on desktop) */}
+        <div className="border-b border-neutral-100 bg-black px-4 py-4 text-neutral-50 lg:hidden">
+          {/* Top: logo + back */}
+          <div className="flex items-center justify-between gap-3">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="flex h-8 w-8 items-center justify-center rounded-2xl border border-neutral-800 bg-neutral-900">
+                <Briefcase className="h-4 w-4 text-neutral-50" />
+              </div>
+              <span className="text-sm font-semibold tracking-tight text-neutral-50">
+                TaskBridge
+              </span>
+            </Link>
+
+            <Link
+              href="/"
+              className="group inline-flex items-center gap-2 text-[11px] font-medium text-neutral-400 transition-all duration-300 hover:text-neutral-200"
+            >
+              <MoveLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+              <span className="transition-all duration-300 group-hover:underline underline-offset-4">
+                Back to home
+              </span>
+            </Link>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-500">
+              Freelance marketplace
+            </p>
+            <p className="text-[14px] font-semibold leading-snug">
+              Work with vetted professionals, anywhere.
+            </p>
+            <p className="text-[11px] text-neutral-400">
+              Match with the right people fast, keep conversations and payments
+              in one place.
             </p>
           </div>
+
+          <div className="mt-3 flex gap-3 text-[10px] text-neutral-400">
+            <div className="flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span>Projects starting every hour</span>
+            </div>
+            <div className="hidden items-center gap-1.5 xs:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-neutral-500" />
+              <span>Verified talent only</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Card wrapper */}
+        <div className="flex flex-1 items-center justify-center px-4 py-6 sm:px-5 md:px-8">
+          <Card className="relative w-full max-w-sm border-neutral-200 bg-white shadow-[0_14px_40px_rgba(15,23,42,0.08)]">
+            {/* CardHeader without mobile logo */}
+            <CardHeader className="space-y-2 pt-6 pb-3 sm:pt-7 sm:pb-3">
+              <div className="inline-flex items-center gap-2 rounded-full w-fit border border-neutral-200 bg-neutral-50 px-3 py-1 text-[11px] font-medium text-neutral-700">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-black text-white">
+                  <ShieldCheck className="h-3 w-3" />
+                </span>
+                Verified & secure
+              </div>
+
+              <div>
+                <CardTitle className="text-[19px] font-semibold tracking-tight text-neutral-900">
+                  {isLogin ? "Welcome back" : "Create your account"}
+                </CardTitle>
+                <CardDescription className="mt-0.5 text-[13px] text-neutral-500">
+                  {isLogin
+                    ? "Sign in to your TaskBridge account."
+                    : "Join thousands of freelancers and clients."}
+                </CardDescription>
+              </div>
+            </CardHeader>
+
+            <CardContent className="space-y-4 pb-4 pt-0">
+              {/* Google */}
+              <Button
+                variant="outline"
+                type="button"
+                onClick={signInWithGoogle}
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border-neutral-200 bg-white text-[13px] font-medium text-neutral-800 hover:border-neutral-300 hover:bg-neutral-50"
+              >
+                <FaGoogle />
+                Continue with Google
+              </Button>
+
+              <div className="flex items-center gap-3">
+                <Separator className="flex-1 bg-neutral-100" />
+                <span className="text-[11px] text-neutral-400">
+                  or with email
+                </span>
+                <Separator className="flex-1 bg-neutral-100" />
+              </div>
+
+              {/* Tabs (sign in / create) */}
+              <div className="grid grid-cols-2 gap-1 rounded-xl bg-neutral-100 p-1 text-[11px] font-medium">
+                <button
+                  type="button"
+                  onClick={() => setIsLogin(true)}
+                  className={`rounded-lg py-1.5 transition-all ${
+                    isLogin
+                      ? "bg-white text-neutral-900 shadow-sm"
+                      : "text-neutral-500 hover:text-neutral-800"
+                  }`}
+                >
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsLogin(false)}
+                  className={`rounded-lg py-1.5 transition-all ${
+                    !isLogin
+                      ? "bg-white text-neutral-900 shadow-sm"
+                      : "text-neutral-500 hover:text-neutral-800"
+                  }`}
+                >
+                  Create account
+                </button>
+              </div>
+
+              {/* Form */}
+              <form onSubmit={handleSubmit} className="space-y-3">
+                {!isLogin && (
+                  <IconInput
+                    icon={User}
+                    id="fullName"
+                    label="Full name"
+                    type="text"
+                    placeholder="Jane Doe"
+                    value={formData.fullName}
+                    onChange={(e) =>
+                      setFormData({ ...formData, fullName: e.target.value })
+                    }
+                    autoComplete="name"
+                  />
+                )}
+
+                <IconInput
+                  icon={Mail}
+                  id="email"
+                  label="Email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={formData.email}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
+                  required
+                  autoComplete="email"
+                />
+
+                <IconInput
+                  icon={Lock}
+                  id="password"
+                  label="Password"
+                  type="password"
+                  placeholder="••••••••"
+                  value={formData.password}
+                  onChange={(e) =>
+                    setFormData({ ...formData, password: e.target.value })
+                  }
+                  required
+                  autoComplete={isLogin ? "current-password" : "new-password"}
+                />
+
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="mt-1 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-black text-[13px] font-semibold text-white hover:bg-neutral-900"
+                >
+                  {loading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <>
+                      {isLogin ? "Sign in" : "Create account"}
+                      <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            </CardContent>
+
+            <CardFooter className="flex flex-col gap-3 pb-4 pt-0">
+              <p className="text-center text-[10px] leading-relaxed text-neutral-400">
+                By continuing you agree to our{" "}
+                <Link
+                  href="/terms"
+                  className="font-medium text-neutral-800 underline-offset-4 hover:underline"
+                >
+                  Terms
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/privacy"
+                  className="font-medium text-neutral-800 underline-offset-4 hover:underline"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+
+              <div className="flex items-center gap-2 border-t border-neutral-100 pt-3">
+                <div className="flex">
+                  {AVATARS.map((av, i) => (
+                    <div
+                      key={av.initials}
+                      className={`
+                        flex h-6 w-6 items-center justify-center rounded-full border-2 border-white
+                        text-[9px] font-semibold
+                        ${av.bg} ${av.text}
+                        ${i > 0 ? "-ml-2" : ""}
+                      `}
+                    >
+                      {av.initials}
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[10px] leading-tight text-neutral-500">
+                  Join{" "}
+                  <span className="font-semibold text-neutral-900">
+                    12,000+
+                  </span>{" "}
+                  professionals already on TaskBridge.
+                </p>
+              </div>
+            </CardFooter>
+          </Card>
         </div>
       </div>
     </div>

@@ -10,7 +10,6 @@ import {
 import { Button } from "@/components/ui/button";
 import SiteShell from "@/components/siteShell";
 
-// Native Next.js Metadata handling replaces TanStack's head method
 export const metadata: Metadata = {
   title: "How TaskBridge works · Secure escrow marketplace",
   description:
@@ -76,86 +75,87 @@ export default function HowItWorksPage() {
 
   return (
     <SiteShell>
-      <section className="relative overflow-hidden border-b border-border/60">
+      <section className="relative overflow-hidden border-b border-neutral-100 bg-white">
         <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-20 left-1/4 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
-          <div className="absolute -top-10 right-1/4 h-72 w-72 rounded-full bg-violet-400/20 blur-3xl" />
+          <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-neutral-900/5 blur-3xl" />
+          <div className="absolute -top-10 right-1/4 h-72 w-72 rounded-full bg-neutral-900/5 blur-3xl" />
         </div>
-        <div className="mx-auto max-w-4xl px-6 py-20 text-center">
-          <h1 className="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Five steps.{" "}
-            <span className="text-gradient-brand">Zero anxiety.</span>
+        <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
+          <h1 className="text-balance text-4xl font-semibold tracking-tight text-neutral-900 sm:text-5xl">
+            Five steps. <span className="text-neutral-900">Zero anxiety.</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
+          <p className="mx-auto mt-4 max-w-2xl text-pretty text-neutral-500">
             TaskBridge is a complete escrow-protected workflow — from posting
             your task to releasing payment on great work.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-16">
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <ol className="space-y-4">
           {steps.map((s) => (
             <li
               key={s.n}
-              className={`flex gap-5 rounded-2xl border border-border bg-card p-6 shadow-sm ${
-                s.highlight
-                  ? "ring-2 ring-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-950/20"
-                  : ""
+              className={`flex gap-4 rounded-2xl border border-neutral-100 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(15,15,20,0.06)] sm:gap-5 sm:p-6 ${
+                s.highlight ? "border-neutral-900/10 bg-neutral-50" : ""
               }`}
             >
               <div
-                className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-lg font-bold ${
+                className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-sm font-semibold sm:h-14 sm:w-14 sm:text-base ${
                   s.highlight
-                    ? "bg-indigo-600 text-white shadow-md"
-                    : "bg-muted text-foreground"
+                    ? "bg-neutral-900 text-white shadow-sm"
+                    : "bg-neutral-100 text-neutral-900"
                 }`}
               >
-                {s.highlight ? <Lock className="h-5 w-5" /> : s.n}
+                {s.highlight ? <Lock className="h-4 w-4 sm:h-5 sm:w-5" /> : s.n}
               </div>
-              <div>
-                <h3 className="text-lg font-semibold">{s.title}</h3>
-                <p className="mt-1 text-muted-foreground">{s.desc}</p>
+              <div className="min-w-0">
+                <h3 className="text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
+                  {s.title}
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-neutral-500 sm:text-base">
+                  {s.desc}
+                </p>
               </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-16">
-        <h2 className="mb-8 text-center text-2xl font-bold tracking-tight">
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
+        <h2 className="mb-8 text-center text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
           Our trust promises
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {promises.map((p) => (
             <div
               key={p.title}
-              className="rounded-2xl border border-border bg-card p-5 shadow-soft"
+              className="rounded-2xl border border-neutral-100 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(15,15,20,0.06)]"
             >
-              <p.icon className="h-6 w-6 text-primary" />
-              <h3 className="mt-3 font-semibold">{p.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+              <p.icon className="h-6 w-6 text-neutral-900" />
+              <h3 className="mt-3 font-semibold text-neutral-900">{p.title}</h3>
+              <p className="mt-1 text-sm leading-6 text-neutral-500">
+                {p.desc}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 pb-20">
-        <div className="rounded-3xl gradient-brand p-10 bg-black text-center text-white shadow-glow">
-          <CheckCircle2 className="mx-auto h-8 w-8" />
-          <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
+      <section className="mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-neutral-900 bg-neutral-900 p-8 text-center text-white shadow-[0_20px_60px_rgba(15,15,20,0.15)] sm:p-10">
+          <CheckCircle2 className="mx-auto h-8 w-8 text-white" />
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
             Ready to give it a try?
           </h2>
-          <p className="mx-auto mt-2 max-w-lg text-white/85">
+          <p className="mx-auto mt-2 max-w-lg text-white/80">
             No fee until you fund escrow.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            {/* Swapped inner Link component pattern to native Next.js Link as wrapper */}
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Button
               asChild
               size="lg"
-              variant="secondary"
-              className="bg-white text-foreground hover:bg-white/90"
+              className="bg-white text-neutral-900 hover:bg-neutral-100"
             >
               <Link href="/post-task">Post a task</Link>
             </Button>
@@ -163,7 +163,7 @@ export default function HowItWorksPage() {
               asChild
               size="lg"
               variant="outline"
-              className="border-white/40 bg-white/10 text-white hover:bg-white/20"
+              className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
             >
               <Link href="/browse">Browse tasks</Link>
             </Button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -77,54 +77,90 @@ export default function ProvidersPage() {
 
   return (
     <SiteShell>
-      <section className="border-b border-border/60 bg-muted/30">
-        <div className="mx-auto max-w-7xl px-6 py-10">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h1 className="text-3xl font-bold tracking-tight">
+      {/* HERO + SEARCH: centered, responsive */}
+      <section className="border-b border-neutral-100 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-xl">
+              <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
                 Find a professional
               </h1>
-              <p className="mt-1 text-muted-foreground">
+              <p className="mt-2 text-sm text-neutral-500">
                 Browse our verified network of top-rated pros.
               </p>
             </div>
-            <div className="flex w-full max-w-md items-center gap-2 rounded-2xl border border-border bg-card p-3 shadow-soft">
-              <Search className="h-4 w-4 text-muted-foreground" />
-              <Input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Search providers..."
-                className="border-0 bg-transparent px-0 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:ring-0"
-              />
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setQ("")}
-                className="h-9 px-3"
-              >
-                Clear
-              </Button>
-            </div>
+
+            {/* Search bar: full width on mobile, tighter on desktop */}
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="w-full max-w-md"
+            >
+              <div className="flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white px-3 py-2 shadow-sm transition-all duration-150 focus-within:border-neutral-900 focus-within:ring-2 focus-within:ring-neutral-900/10">
+                <Search className="h-4 w-4 flex-shrink-0 text-neutral-400" />
+                <Input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="Search providers by name, role, or location"
+                  className="h-9 flex-1 border-0 bg-transparent px-0 text-sm text-neutral-900 shadow-none placeholder:text-neutral-400 focus-visible:ring-0"
+                />
+                {q && (
+                  <button
+                    type="button"
+                    onClick={() => setQ("")}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 hover:bg-neutral-200"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            </form>
           </div>
         </div>
       </section>
-      <div className="mx-auto max-w-7xl px-6 py-10">
+
+      {/* GRID SECTION */}
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        {/* Header text above grid */}
+        <div className="mb-4 flex items-center justify-between text-xs text-neutral-500">
+          <p className="font-medium uppercase tracking-[0.16em]">
+            {isLoading
+              ? "Loading providers..."
+              : `${data?.length ?? 0} professionals`}
+          </p>
+        </div>
+
         {isLoading ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-44 rounded-2xl" />
+              <Skeleton
+                key={i}
+                className="h-44 rounded-2xl border border-neutral-100 bg-neutral-50"
+              />
             ))}
           </div>
         ) : data && data.length > 0 ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {data.map((p) => (
-              <ProviderCard key={p.id} pro={p} />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {data.map((p, i) => (
+              <div
+                key={p.id}
+                style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
+                className="h-full animate-fadeUp"
+              >
+                <ProviderCard pro={p} />
+              </div>
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-border bg-card p-12 text-center text-muted-foreground">
-            No providers yet — be the first to sign up and complete your
-            profile.
+          <div className="rounded-2xl border border-dashed border-neutral-200 bg-neutral-50/70 p-12 text-center">
+            <div className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-full bg-white text-neutral-400 shadow-sm">
+              <Search className="h-4 w-4" />
+            </div>
+            <p className="text-base font-semibold text-neutral-900">
+              No providers found
+            </p>
+            <p className="mt-1 text-sm text-neutral-500">
+              Try a different search term or check back later.
+            </p>
           </div>
         )}
       </div>
